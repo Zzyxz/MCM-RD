@@ -1,0 +1,30 @@
+set(SOURCES
+	src/PCH.h
+	src/Config.h
+	src/Globals.cpp
+	src/Globals.h
+	src/InputMap.cpp
+	src/InputMap.h
+	src/MCM.cpp
+	src/MCMInput.cpp
+	src/MCMInput.h
+	src/MCMKeybinds.cpp
+	src/MCMKeybinds.h
+	src/MCMSerialization.cpp
+	src/MCMSerialization.h
+	src/MCMTranslator.cpp
+	src/MCMTranslator.h
+	src/PapyrusMCM.cpp
+	src/PapyrusMCM.h
+	src/Runtime.cpp
+	src/Runtime.h
+	src/ScaleformMCM.cpp
+	src/ScaleformMCM.h
+	src/SettingStore.cpp
+	src/SettingStore.h
+	src/Utils.cpp
+	src/Utils.h
+	src/jsoncpp.cpp
+	src/json/json.h
+	src/json/json-forwards.h
+)
