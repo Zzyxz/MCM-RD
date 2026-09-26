@@ -21,7 +21,7 @@ SettingStore::SettingStore()
 SInt32 SettingStore::GetModSettingInt(std::string modName, std::string settingName)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Integer) {
+	if (ms) {
 		return ms->data.s32;
 	}
 	return -1;
@@ -30,7 +30,7 @@ SInt32 SettingStore::GetModSettingInt(std::string modName, std::string settingNa
 void SettingStore::SetModSettingInt(std::string modName, std::string settingName, SInt32 newValue)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Integer && ms->data.s32 != newValue) {
+	if (ms && ms->GetType() != Setting::kType_String && ms->data.s32 != newValue) {
 		ms->data.s32 = newValue;
 		CommitModSetting(modName, ms);
 	}
@@ -39,7 +39,7 @@ void SettingStore::SetModSettingInt(std::string modName, std::string settingName
 bool SettingStore::GetModSettingBool(std::string modName, std::string settingName)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Bool) {
+	if (ms) {
 		return (ms->data.u8) > 0;
 	}
 	return false;
@@ -48,7 +48,7 @@ bool SettingStore::GetModSettingBool(std::string modName, std::string settingNam
 void SettingStore::SetModSettingBool(std::string modName, std::string settingName, bool newValue)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Bool && ms->data.u8 != (newValue ? 1 : 0)) {
+	if (ms && ms->GetType() != Setting::kType_String && ms->data.u8 != (newValue ? 1 : 0)) {
 		ms->data.u8 = newValue;
 		CommitModSetting(modName, ms);
 	}
@@ -57,7 +57,7 @@ void SettingStore::SetModSettingBool(std::string modName, std::string settingNam
 float SettingStore::GetModSettingFloat(std::string modName, std::string settingName)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Float) {
+	if (ms) {
 		return ms->data.f32;
 	}
 	return -1;
@@ -66,7 +66,7 @@ float SettingStore::GetModSettingFloat(std::string modName, std::string settingN
 void SettingStore::SetModSettingFloat(std::string modName, std::string settingName, float newValue)
 {
 	Setting* ms = GetModSetting(modName, settingName);
-	if (ms && ms->GetType() == Setting::kType_Float && ms->data.f32 != newValue) {
+	if (ms && ms->GetType() != Setting::kType_String && ms->data.f32 != newValue) {
 		ms->data.f32 = newValue;
 		CommitModSetting(modName, ms);
 	}
