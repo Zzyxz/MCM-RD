@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(MCM VERSION 1.3.0 LANGUAGES CXX)
+project(MCM VERSION 1.3.1 LANGUAGES CXX)
 
 set(COMMONLIBF4RD_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../CommonLibF4RD/CommonLibF4" CACHE PATH "CommonLibF4RD source directory")
 
