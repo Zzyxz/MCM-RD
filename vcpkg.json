@@ -1,0 +1,11 @@
+{
+  "name": "mcm-rd",
+  "version-string": "1.4.0",
+  "dependencies": [
+    "boost-stl-interfaces",
+    "fmt",
+    "rsm-mmio",
+    "spdlog",
+    "zydis"
+  ]
+}
