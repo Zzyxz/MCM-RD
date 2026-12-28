@@ -62,20 +62,27 @@ first four callbacks is missing or the mod name is already registered.
 | Callback | Called when | Return value |
 |---|---|---|
 | `getValue` | MCM needs a number or a switch state | `false` if the id is unknown |
-| `setValue` | the player changed the setting | `true` if it was accepted |
+| `setValue` | the player changed the setting | not used yet, return `true` if it was accepted |
 | `isChanged` | a row is drawn | `true` puts a `*` in front of the setting |
-| `resetValue` | the player presses the reset key (T) on a changed setting | `true` if it was reset |
+| `resetValue` | the player presses the reset key (T) on a changed setting | not used yet, return `true` if it was reset |
 | `getText` | MCM needs the text of a `ModSettingString` | `false` if there is none |
-| `setText` | the player entered a text | `true` if it was accepted |
+| `setText` | the player entered a text | not used yet, return `true` if it was accepted |
 | `getListItem` | a dropdown is filled, starting at index 0 | `false` after the last entry |
 
 The last three are optional and can stay `nullptr`. Switches arrive as `0.0` and `1.0`, dropdowns as the index of the
 entry. Texts are UTF-8 and have to fit into the given buffer with the terminating zero.
 
+MCM shows what the player entered even when your plugin stores something else. Use `refreshPage` if your plugin changes or
+rejects values. MCM then asks for them again.
+
+A list can have up to 256 entries. An empty list is shown as one blank entry.
+
 The Papyrus functions `MCM.GetModSetting...` and `MCM.SetModSetting...` go through the same callbacks. They can run on
 another thread, so lock your data.
 
 ### config.json
+
+Set `"minMcmVersion": 12` at the top level. Older versions then tell the player to update.
 
 Controls use the normal `ModSettingInt`, `ModSettingBool`, `ModSettingFloat` and `ModSettingString` source types.
 
@@ -100,7 +107,11 @@ A dropdown gets its entries from `getListItem` with `"listFromForm": "<modName>|
 }
 ```
 
-`"refreshPage": true` reads all values of the open page again after the setting was changed.
+`"refreshPage": true` reads all values of the open page again after the setting was changed. Buttons need
+`"refreshMenu": true` instead.
+
+An entry with `"type": "text"` and `ModSettingString` shows its `text` first. The value from `getText` appears after the
+first refresh of the page.
 
 The `*`, the reset key and `refreshPage` need the `MCM.swf` that comes with the mod.
 
