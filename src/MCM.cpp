@@ -17,7 +17,7 @@ namespace
 	[[nodiscard]] constexpr F4SE::PluginVersionData MakePluginVersionData() noexcept
 	{
 		F4SE::PluginVersionData data{};
-		data.pluginVersion = PackVersion(1, 3, 1);
+		data.pluginVersion = PackVersion(1, 4, 0);
 		constexpr std::string_view name = PLUGIN_NAME_SHORT;
 		constexpr std::string_view author = "The F4MCM Authors";
 		for (std::size_t i = 0; i < name.size(); ++i) data.name[i] = name[i];

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(MCM VERSION 1.3.1 LANGUAGES CXX)
+project(MCM VERSION 1.4.0 LANGUAGES CXX)
 
 set(COMMONLIBF4RD_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../CommonLibF4RD/CommonLibF4" CACHE PATH "CommonLibF4RD source directory")
 
@@ -26,7 +26,6 @@ target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
 if (MSVC)
 	target_compile_options(${PROJECT_NAME} PRIVATE /MP /utf-8 /permissive- /Zc:preprocessor /W4)
 
-	# Keep local source paths out of the shipped DLL (log source locations, asserts).
 	cmake_path(ABSOLUTE_PATH CMAKE_CURRENT_SOURCE_DIR NORMALIZE OUTPUT_VARIABLE PROJECT_ROOT_DIR)
 	cmake_path(GET PROJECT_ROOT_DIR PARENT_PATH PORTS_DIR)
 	cmake_path(GET PORTS_DIR PARENT_PATH WORKSPACE_DIR)

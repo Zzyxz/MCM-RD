@@ -20,6 +20,4 @@
 *.bak
 *.tmp
 
-# private analysis (addresses, third-party mod findings)
-/research/
 /dist/
