@@ -67,9 +67,6 @@ namespace
 		}
 
 	private:
-		// Legacy F4SE NativeFunction stored its raw callback at +0x50. A few older
-		// plugins call that implementation detail directly instead of using Papyrus.
-		// Keep the legacy ABI callback in that slot and the CommonLib callback separate.
 		std::uintptr_t _legacyCallback;
 		callback_type _callback;
 	};
