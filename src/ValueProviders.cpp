@@ -77,6 +77,9 @@ bool ValueProviders::GetList(const std::string& a_identifier, std::vector<std::s
 		buffer.back() = '\0';
 		a_items.emplace_back(buffer.data());
 	}
+	if (a_items.empty()) {
+		a_items.emplace_back(" ");
+	}
 	return true;
 }
 
