@@ -6,6 +6,7 @@
 #include "Runtime.h"
 #include "Utils.h"
 #include "SettingStore.h"
+#include "ValueProviders.h"
 #include "MCMKeybinds.h"
 
 #define kType_Undefined ValueType::kUndefined
@@ -360,7 +361,7 @@ namespace ScaleformMCM {
 			if (args->args[1].GetType() != GFxValue::kType_String) return;
 
 			const auto* value = SettingStore::GetInstance().GetModSettingString(args->args[0].GetString(), args->args[1].GetString());
-			args->result->SetString(value ? value : "");
+			args->movie->CreateString(args->result, value ? value : "");
 		}
 	};
 
@@ -429,6 +430,32 @@ namespace ScaleformMCM {
 			SettingStore::GetInstance().SetModSettingString(args->args[0].GetString(), args->args[1].GetString(), args->args[2].GetString());
 
 			args->result->SetBool(true);
+		}
+	};
+
+	class IsModSettingChanged : public GFxFunctionHandler {
+	public:
+		virtual void Invoke(Args* args) {
+			args->result->SetBool(false);
+
+			if (args->numArgs != 2) return;
+			if (args->args[0].GetType() != GFxValue::kType_String) return;
+			if (args->args[1].GetType() != GFxValue::kType_String) return;
+
+			args->result->SetBool(ValueProviders::IsChanged(args->args[0].GetString(), args->args[1].GetString()));
+		}
+	};
+
+	class ResetModSetting : public GFxFunctionHandler {
+	public:
+		virtual void Invoke(Args* args) {
+			args->result->SetBool(false);
+
+			if (args->numArgs != 2) return;
+			if (args->args[0].GetType() != GFxValue::kType_String) return;
+			if (args->args[1].GetType() != GFxValue::kType_String) return;
+
+			args->result->SetBool(ValueProviders::Reset(args->args[0].GetString(), args->args[1].GetString()));
 		}
 	};
 
@@ -720,6 +747,16 @@ namespace ScaleformMCM {
 			if (args->numArgs < 1) return;
 			if (args->args[0].GetType() != GFxValue::kType_String) return; // formIdentifier
 
+			std::vector<std::string> items;
+			if (ValueProviders::GetList(args->args[0].GetString(), items)) {
+				for (const auto& item : items) {
+					GFxValue value;
+					args->movie->CreateString(&value, item.c_str());
+					args->result->PushBack(value);
+				}
+				return;
+			}
+
 			TESForm* form = MCMUtils::GetFormFromIdentifier(args->args[0].GetString());
 			if (!form) return;
 			BGSListForm* formlist = RE::fallout_cast<BGSListForm*>(form);
@@ -772,6 +809,9 @@ void ScaleformMCM::RegisterFuncs(GFxValue* codeObj, GFxMovieRoot* movieRoot) {
 	RegisterFunction<SetModSettingBool>(codeObj, movieRoot, "SetModSettingBool");
 	RegisterFunction<SetModSettingFloat>(codeObj, movieRoot, "SetModSettingFloat");
 	RegisterFunction<SetModSettingString>(codeObj, movieRoot, "SetModSettingString");
+
+	RegisterFunction<IsModSettingChanged>(codeObj, movieRoot, "IsModSettingChanged");
+	RegisterFunction<ResetModSetting>(codeObj, movieRoot, "ResetModSetting");
 
 	// Mod Info
 	RegisterFunction<IsPluginInstalled>(codeObj, movieRoot, "IsPluginInstalled");

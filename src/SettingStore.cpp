@@ -1,5 +1,8 @@
 #include "SettingStore.h"
 
+#include "ValueProviders.h"
+
+#include <cmath>
 #include <string>
 
 // reg2k
@@ -20,6 +23,10 @@ SettingStore::SettingStore()
 
 SInt32 SettingStore::GetModSettingInt(std::string modName, std::string settingName)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		double value = 0.0;
+		return provider->getValue(settingName.c_str(), &value) ? static_cast<SInt32>(std::lround(value)) : -1;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms) {
 		return ms->data.s32;
@@ -29,6 +36,10 @@ SInt32 SettingStore::GetModSettingInt(std::string modName, std::string settingNa
 
 void SettingStore::SetModSettingInt(std::string modName, std::string settingName, SInt32 newValue)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		provider->setValue(settingName.c_str(), newValue);
+		return;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms && ms->GetType() != Setting::kType_String && ms->data.s32 != newValue) {
 		ms->data.s32 = newValue;
@@ -38,6 +49,10 @@ void SettingStore::SetModSettingInt(std::string modName, std::string settingName
 
 bool SettingStore::GetModSettingBool(std::string modName, std::string settingName)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		double value = 0.0;
+		return provider->getValue(settingName.c_str(), &value) ? value != 0.0 : false;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms) {
 		return (ms->data.u8) > 0;
@@ -47,6 +62,10 @@ bool SettingStore::GetModSettingBool(std::string modName, std::string settingNam
 
 void SettingStore::SetModSettingBool(std::string modName, std::string settingName, bool newValue)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		provider->setValue(settingName.c_str(), newValue ? 1.0 : 0.0);
+		return;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms && ms->GetType() != Setting::kType_String && ms->data.u8 != (newValue ? 1 : 0)) {
 		ms->data.u8 = newValue;
@@ -56,6 +75,10 @@ void SettingStore::SetModSettingBool(std::string modName, std::string settingNam
 
 float SettingStore::GetModSettingFloat(std::string modName, std::string settingName)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		double value = 0.0;
+		return provider->getValue(settingName.c_str(), &value) ? static_cast<float>(value) : -1.0F;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms) {
 		return ms->data.f32;
@@ -65,6 +88,10 @@ float SettingStore::GetModSettingFloat(std::string modName, std::string settingN
 
 void SettingStore::SetModSettingFloat(std::string modName, std::string settingName, float newValue)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		provider->setValue(settingName.c_str(), newValue);
+		return;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms && ms->GetType() != Setting::kType_String && ms->data.f32 != newValue) {
 		ms->data.f32 = newValue;
@@ -74,6 +101,11 @@ void SettingStore::SetModSettingFloat(std::string modName, std::string settingNa
 
 char* SettingStore::GetModSettingString(std::string modName, std::string settingName)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		thread_local std::string text;
+		text = ValueProviders::GetText(*provider, settingName);
+		return text.data();
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms && ms->GetType() == Setting::kType_String) {
 		return ms->data.s;
@@ -83,6 +115,12 @@ char* SettingStore::GetModSettingString(std::string modName, std::string setting
 
 void SettingStore::SetModSettingString(std::string modName, std::string settingName, const char* newValue)
 {
+	if (const auto* provider = ValueProviders::Find(modName)) {
+		if (provider->setText && newValue) {
+			provider->setText(settingName.c_str(), newValue);
+		}
+		return;
+	}
 	Setting* ms = GetModSetting(modName, settingName);
 	if (ms && ms->GetType() == Setting::kType_String && newValue && strcmp(ms->data.s, newValue) != 0) {
 		delete[] ms->data.s;

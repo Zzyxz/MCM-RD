@@ -24,6 +24,9 @@ set(SOURCES
 	src/SettingStore.h
 	src/Utils.cpp
 	src/Utils.h
+	src/ValueProvider.h
+	src/ValueProviders.cpp
+	src/ValueProviders.h
 	src/jsoncpp.cpp
 	src/json/json.h
 	src/json/json-forwards.h
