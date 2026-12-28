@@ -1,6 +1,6 @@
 {
   "name": "mcm-rd",
-  "version-string": "1.4.0",
+  "version-string": "1.4.1",
   "dependencies": [
     "boost-stl-interfaces",
     "fmt",
